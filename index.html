@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>樂點創意案件統計</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff; padding: 20px; font-family: 'Segoe UI', sans-serif; min-height: 100vh; }
+        h2 { text-align: center; color: #60a5fa; }
+        .chart-container { max-width: 900px; margin: 0 auto; }
+        .stats { display: flex; justify-content: center; gap: 30px; margin: 20px; flex-wrap: wrap; }
+        .stat-box { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; text-align: center; min-width: 120px; }
+        .stat-number { font-size: 2rem; font-weight: bold; color: #60a5fa; }
+        .footer { text-align: center; opacity: 0.5; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <h2>📊 樂點創意案件統計</h2>
+    <div class="stats">
+        <div class="stat-box">
+            <div class="stat-number">321</div>
+            <div>總案件數</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number">29</div>
+            <div>2026年</div>
+        </div>
+    </div>
+    <div class="chart-container">
+        <canvas id="chart"></canvas>
+    </div>
+    <div class="footer">資料來源：表單回覆</div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('chart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ["113/10", "113/11", "113/12", "114/01", "114/02", "114/03", "114/04", "114/05", "114/06", "114/07", "114/08", "114/10", "114/11", "114/12", "115/01", "115/03", "115/04", "1921/04", "1921/23", "1921/26", "1921/30", "1922/01", "1922/21", "2024/01", "2024/02", "2024/03", "2024/04", "2024/08", "2024/09", "2024/10", "2024/11", "2024/12", "2025/01", "2025/02", "2025/03", "2025/04", "2025/05", "2025/06", "2025/07", "2025/08", "2025/09", "2025/10", "2025/11", "2025/12", "2026/01", "2026/02", "2026/03", "2026/04", "2026/06", "2026/07", "2026/08", "2027/02", "525/12"],
+                datasets: [{
+                    label: '案件數',
+                    data: [3, 3, 3, 2, 1, 2, 1, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 6, 1, 1, 1, 2, 3, 6, 8, 15, 23, 16, 13, 5, 8, 12, 6, 5, 11, 13, 10, 3, 11, 2, 8, 3, 2, 2, 1, 1, 1],
+                    backgroundColor: 'rgba(99, 102, 241, 0.8)',
+                    borderColor: 'rgba(99, 102, 241, 1)',
+                    borderWidth: 2,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { labels: { color: '#fff' } }
+                },
+                scales: {
+                    y: { beginAtZero: true, ticks: { color: '#fff', stepSize: 1 } },
+                    x: { ticks: { color: '#fff' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
